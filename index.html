@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOLF CITY | ACTIVATION</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--red:#a20e26;
+--red2:#d21d3b;
+--bg:#080809;
+--panel:#111114;
+--text:#f5f5f5;
+--muted:#929298;
+--line:#ffffff12;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:'Cairo',sans-serif;
+overflow-x:hidden;
+}
+
+a{color:inherit;text-decoration:none}
+.container{width:min(1150px,90%);margin:auto}
+
+/* HEADER */
+
+header{
+position:fixed;
+top:0;right:0;
+width:100%;
+height:78px;
+z-index:100;
+background:#09090bf0;
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--line);
+}
+
+.navbar{
+height:100%;
+width:min(1200px,90%);
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+
+.logo-img{
+width:48px;height:48px;
+object-fit:contain;
+filter:drop-shadow(0 0 12px #b30e2b66);
+}
+
+.brand h2,.footer-brand h3{
+font-family:Orbitron,sans-serif;
+font-size:17px;
+letter-spacing:1px;
+}
+
+.brand h2 span,.footer-brand span{color:var(--red2)}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:28px;
+}
+
+.nav-links a{color:#aaa;font-size:12px;transition:.3s}
+.nav-links a:hover{color:white}
+
+.nav-join{
+padding:10px 20px;
+background:var(--red);
+color:white!important;
+border-radius:5px;
+}
+
+.menu-btn{
+display:none;
+background:none;
+border:0;
+color:white;
+font-size:27px;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+min-height:690px;
+padding:140px 0 90px;
+display:flex;
+align-items:center;
+position:relative;
+overflow:hidden;
+isolation:isolate;
+}
+
+/* RECTANGULAR VIDEO BACKGROUND */
+
+.hero-video-bg{
+position:absolute;
+inset:0;
+z-index:-2;
+width:100%;
+height:100%;
+overflow:hidden;
+background:#080809;
+}
+
+.hero-video-bg video{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.hero-video-bg:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+90deg,
+#080809dd 0%,
+#08080999 50%,
+#080809dd 100%
+);
+}
+
+.hero:before{
+content:"";
+position:absolute;
+width:650px;height:650px;
+background:#9e10252b;
+filter:blur(150px);
+border-radius:50%;
+left:-150px;top:60px;
+z-index:-1;
+}
+
+.hero-layout{
+display:flex;
+align-items:center;
+gap:30px;
+}
+
+.hero-content{width:55%;position:relative;z-index:2}
+
+.hero-label{
+display:inline-flex;
+align-items:center;
+gap:10px;
+color:#d84a60;
+font-size:11px;
+letter-spacing:3px;
+margin-bottom:20px;
+}
+
+.hero-label:before{
+content:"";
+width:25px;height:2px;
+background:var(--red2);
+}
+
+.hero h1{
+font-family:Orbitron,sans-serif;
+font-size:clamp(42px,6vw,78px);
+line-height:1.2;
+font-weight:900;
+}
+
+.hero h1 span{color:var(--red2);display:block}
+
+.hero-description{
+max-width:530px;
+color:#a2a2a8;
+font-size:14px;
+line-height:2.4;
+margin:25px 0 30px;
+}
+
+.hero-actions{
+display:flex;
+gap:13px;
+flex-wrap:wrap;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:13px 25px;
+border-radius:5px;
+font-size:12px;
+font-weight:800;
+transition:.3s;
+}
+
+.btn-primary{
+background:var(--red);
+border:1px solid var(--red);
+}
+
+.btn-primary:hover{
+background:var(--red2);
+transform:translateY(-4px);
+box-shadow:0 10px 25px #a20e2644;
+}
+
+.btn-secondary{
+border:1px solid #ffffff30;
+background:#ffffff08;
+}
+
+.btn-secondary:hover{
+border-color:var(--red2);
+transform:translateY(-4px);
+}
+
+.hero-visual{
+width:45%;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+z-index:2;
+}
+
+.logo-circle{
+width:min(380px,90%);
+aspect-ratio:1;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.logo-circle:before{
+content:"";
+position:absolute;
+inset:8%;
+border:1px solid #b316304d;
+border-radius:50%;
+animation:rotate 18s linear infinite;
+}
+
+.logo-circle:after{
+content:"";
+position:absolute;
+inset:17%;
+border:1px dashed #b316303b;
+border-radius:50%;
+animation:rotate 25s linear infinite reverse;
+}
+
+.logo-circle img{
+width:72%;height:72%;
+object-fit:contain;
+position:relative;
+z-index:3;
+animation:floatLogo 4s ease-in-out infinite;
+filter:drop-shadow(0 0 35px #a20e2677);
+}
+
+@keyframes floatLogo{
+0%,100%{transform:translateY(0) rotate(-3deg)}
+50%{transform:translateY(-19px) rotate(3deg)}
+}
+
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+/* MARQUEE */
+
+.marquee{
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);
+background:#0d0d10;
+overflow:hidden;
+padding:17px 0;
+}
+
+.marquee-track{
+display:flex;
+width:max-content;
+animation:marquee 25s linear infinite;
+}
+
+.marquee-track span{
+font-family:Orbitron,sans-serif;
+font-size:12px;
+letter-spacing:4px;
+color:#777;
+padding:0 35px;
+white-space:nowrap;
+}
+
+.marquee-track b{color:var(--red2)}
+
+@keyframes marquee{
+to{transform:translateX(-50%)}
+}
+
+/* SECTIONS */
+
+.section{padding:95px 0}
+
+.section-head{margin-bottom:38px}
+
+.section-head small{
+color:var(--red2);
+font-family:Orbitron,sans-serif;
+font-size:10px;
+letter-spacing:3px;
+}
+
+.section-head h2{
+font-size:34px;
+font-weight:900;
+margin-top:9px;
+}
+
+.section-head p{
+color:var(--muted);
+font-size:13px;
+margin-top:8px;
+}
+
+/* REQUIREMENTS */
+
+.notice{
+background:linear-gradient(145deg,#50101c,#14090d);
+border:1px solid #a20e2644;
+padding:25px 28px;
+margin-bottom:22px;
+}
+
+.notice h3{font-size:18px;margin-bottom:8px}
+
+.notice p{
+font-size:13px;
+line-height:2.2;
+color:#d6a5ad;
+}
+
+/* STEPS */
+
+.steps{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:22px;
+}
+
+.step-card{
+background:linear-gradient(145deg,#171719,#0d0d0f);
+border:1px solid var(--line);
+overflow:hidden;
+transition:.35s;
+}
+
+.step-card:hover{
+transform:translateY(-5px);
+border-color:#a20e2677;
+}
+
+.step-info{padding:25px 26px 12px}
+
+.step-number{
+font-family:Orbitron,sans-serif;
+color:var(--red2);
+font-size:12px;
+letter-spacing:2px;
+}
+
+.step-info h3{font-size:21px;margin:8px 0}
+
+.step-info p{
+font-size:13px;
+color:#aaa;
+line-height:2.2;
+}
+
+.step-image{padding:14px 18px 20px}
+
+.step-image img{
+width:100%;
+height:auto;
+display:block;
+border:1px solid #ffffff16;
+border-radius:5px;
+}
+
+.link-row{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-top:18px;
+}
+
+.link-button{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:11px 17px;
+background:#a20e26;
+border:1px solid #d21d3b;
+border-radius:5px;
+font-size:12px;
+font-weight:800;
+transition:.3s;
+}
+
+.link-button:hover{
+background:#d21d3b;
+transform:translateY(-3px);
+}
+
+/* FINISH */
+
+.finish{
+padding:85px 0;
+background:
+radial-gradient(ellipse at center,#87102444,transparent 70%),
+#100a0d;
+border-top:1px solid #6d1425;
+border-bottom:1px solid #6d1425;
+text-align:center;
+}
+
+.finish small{
+font-family:Orbitron,sans-serif;
+color:#e04a61;
+font-size:10px;
+letter-spacing:4px;
+}
+
+.finish h2{
+font-family:Orbitron,sans-serif;
+font-size:clamp(28px,5vw,52px);
+margin:20px 0;
+}
+
+.finish h2 span{color:var(--red2)}
+
+.finish p{
+color:#aaa;
+font-size:13px;
+line-height:2;
+margin:0 auto 24px;
+max-width:650px;
+}
+
+/* FOOTER */
+
+footer{
+background:#070708;
+padding:32px 0;
+border-top:1px solid var(--line);
+}
+
+.footer-content{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+}
+
+.footer-brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+footer p{color:#777;font-size:11px}
+
+/* MOBILE */
+
+@media(max-width:850px){
+
+.menu-btn{display:block}
+
+.nav-links{
+display:none;
+position:absolute;
+top:78px;right:0;
+width:100%;
+background:#0c0c0f;
+border-bottom:1px solid #a20e2655;
+padding:25px;
+flex-direction:column;
+gap:20px;
+align-items:stretch;
+}
+
+.nav-links.active{display:flex}
+
+.hero{padding-top:125px}
+
+.hero-layout{
+flex-direction:column-reverse;
+text-align:center;
+gap:20px;
+}
+
+.hero-content,.hero-visual{width:100%}
+.hero-visual{max-width:310px}
+
+.hero-label{justify-content:center}
+
+.hero-description{
+margin-right:auto;
+margin-left:auto;
+}
+
+.hero-actions{justify-content:center}
+}
+
+@media(max-width:600px){
+
+.container{width:92%}
+
+.brand h2{font-size:14px}
+.logo-img{width:40px;height:40px}
+
+.hero h1{font-size:43px}
+.hero-description{font-size:12px}
+
+.section{padding:70px 0}
+.section-head h2{font-size:27px}
+
+.steps{grid-template-columns:1fr}
+
+.step-info{padding:22px 20px 10px}
+.step-image{padding:10px 12px 15px}
+
+.footer-content{
+flex-direction:column;
+text-align:center;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+animation:none!important;
+scroll-behavior:auto!important;
+transition:none!important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="navbar">
+
+<a href="#home" class="brand">
+<img class="logo-img"
+src="https://www.dropbox.com/scl/fi/l1h49ht74plwkd55dctd0/file_00000000df74820aa2190ddc1a656735.png?rlkey=5fcyg3sdfybvo14yk4sqe9wqc&st=19kfyckx&dl=1"
+alt="WOLF CITY">
+<h2>WOLF <span>CITY</span></h2>
+</a>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<nav class="nav-links" id="navLinks">
+<a href="#home" onclick="closeMenu()">الرئيسية</a>
+<a href="#requirements" onclick="closeMenu()">الشروط</a>
+<a href="#steps" onclick="closeMenu()">خطوات التفعيل</a>
+<a href="#finish" class="nav-join" onclick="closeMenu()">ابدأ التفعيل</a>
+</nav>
+
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+<!-- VIDEO BACKGROUND -->
+<div class="hero-video-bg">
+<video autoplay muted loop playsinline preload="auto">
+<source src="https://www.dropbox.com/scl/fi/1e05hui2tonkcharktq8p/.mp4?rlkey=xw1d7lq0h1bx4qy687y55h3kt&raw=1" type="video/mp4">
+</video>
+</div>
+
+<div class="container hero-layout">
+
+<div class="hero-content">
+<div class="hero-label">WOLF CITY / ACTIVATION</div>
+
+<h1>WOLF <span>ACTIVATION</span></h1>
+
+<p class="hero-description">
+مرحباً بك في WOLF CITY ROLEPLAY.
+اتبع خطوات التفعيل الموضحة في هذه الصفحة حتى تبدأ رحلتك داخل المدينة.
+</p>
+
+<div class="hero-actions">
+<a class="btn btn-primary"
+href="https://discord.com/channels/1520077910881468437/1522966690521026580"
+target="_blank">روم الاستبيان</a>
+
+<a class="btn btn-secondary" href="#steps">عرض خطوات التفعيل</a>
+</div>
+</div>
+
+<div class="hero-visual">
+<div class="logo-circle">
+<img src="https://www.dropbox.com/scl/fi/l1h49ht74plwkd55dctd0/file_00000000df74820aa2190ddc1a656735.png?rlkey=5fcyg3sdfybvo14yk4sqe9wqc&st=19kfyckx&dl=1">
+</div>
+</div>
+
+</div>
+</section>
+
+<div class="marquee">
+<div class="marquee-track">
+<span>WOLF CITY <b>◆</b> ACTIVATION <b>◆</b> ROLEPLAY <b>◆</b> LOS SANTOS <b>◆</b></span>
+<span>WOLF CITY <b>◆</b> ACTIVATION <b>◆</b> ROLEPLAY <b>◆</b> LOS SANTOS <b>◆</b></span>
+</div>
+</div>
+
+<section class="section" id="requirements">
+<div class="container">
+
+<div class="section-head">
+<small>01 / REQUIREMENTS</small>
+<h2>شروط التفعيل</h2>
+<p>يرجى قراءة الملاحظات قبل إرسال طلب التفعيل.</p>
+</div>
+
+<div class="notice">
+<h3>ملاحظة مهمة قبل البدء</h3>
+<p>
+قد لا يقبل فريق التفعيل اللاعبين الذين تقل أعمارهم عن 13 سنة.
+كما لا تُقبل الأسماء المشهورة أو أسماء الشخصيات المعروفة مثل ماثيو وكافح ومكافح وعقاب ومخلوط وغيرها.
+</p>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="steps" style="padding-top:15px">
+<div class="container">
+
+<div class="section-head">
+<small>02 / ACTIVATION PROCESS</small>
+<h2>خطوات التفعيل</h2>
+<p>اتبع الخطوات بالترتيب لإكمال عملية التفعيل.</p>
+</div>
+
+<div class="steps">
+
+<article class="step-card">
+<div class="step-info">
+<div class="step-number">STEP / 01</div>
+<h3>تعبئة الاستبيان</h3>
+<p>
+ادخل إلى روم الاستبيان وأجب عن جميع الأسئلة بشكل صحيح.
+احرص على أن تكون إجاباتك واضحة ومرتبة، واكتب قصة شخصية (Story) منطقية ومتناسقة.
+</p>
+
+<div class="link-row">
+<a class="link-button"
+href="https://discord.com/channels/1520077910881468437/1522966690521026580"
+target="_blank">روم الاستبيان</a>
+</div>
+</div>
+
+<div class="step-image">
+<img src="https://www.dropbox.com/scl/fi/pp3quqe1t7sezpimu6wli/Screenshot_.jpg?rlkey=hgnkjumdqevs3hl5kry9ytibw&st=l27lfv1f&dl=1" alt="الخطوة الأولى">
+</div>
+</article>
+
+<article class="step-card">
+<div class="step-info">
+<div class="step-number">STEP / 02</div>
+<h3>مراجعة الاستبيان</h3>
+<p>
+بعد إرسال الاستبيان انتظر حتى يراجعه فريق الدعم أو مسؤولو التفعيل.
+قد تستغرق المراجعة من عدة دقائق إلى ساعة حسب عدد الطلبات.
+إذا كان طلبك مكتملاً ومستوفياً للشروط فسيتم قبوله ومنحك رتبة التفعيل الاختباري.
+</p>
+</div>
+
+<div class="step-image">
+<img src="https://www.dropbox.com/scl/fi/fmludtua1hn0zdeprccls/Screenshot_.jpg?rlkey=bxcfeh3vj1li6l9uhsu32j9et&st=uom0vfeq&dl=1" alt="الخطوة الثانية">
+</div>
+</article>
+
+<article class="step-card">
+<div class="step-info">
+<div class="step-number">STEP / 03</div>
+<h3>المقابلة الصوتية</h3>
+<p>
+بعد قبول الاستبيان ادخل إلى روم التفعيل الصوتي والكتابي،
+وانتظر حتى يسحبك أحد الإداريين للمقابلة.
+</p>
+
+<div class="link-row">
+<a class="link-button"
+href="https://discord.com/channels/1520077910881468437/1569369121458753688"
+target="_blank">روم التفعيل الصوتي والكتابي</a>
+</div>
+</div>
+
+<div class="step-image">
+<img src="https://www.dropbox.com/scl/fi/0dqzoh8l3jzwg8n5ui96l/Screenshot_.jpg?rlkey=r1gunkyz1d9u7nju1umqmroms&st=hmsmtcml&dl=1" alt="الخطوة الثالثة">
+</div>
+</article>
+
+<article class="step-card">
+<div class="step-info">
+<div class="step-number">STEP / 04</div>
+<h3>اجتياز المقابلة والتفعيل النهائي</h3>
+<p>
+خلال المقابلة سيسألك الإداري مجموعة من الأسئلة عن قوانين السيرفر وطريقة لعب الرول بلاي.
+أجب بهدوء وثقة. إذا أنهيت المقابلة بنجاح فمبروك،
+تم تفعيلك رسمياً في سيرفر WOLF CITY للحياة الواقعية.
+</p>
+</div>
+
+<div class="step-image">
+<img src="https://www.dropbox.com/scl/fi/0dqzoh8l3jzwg8n5ui96l/Screenshot_.jpg?rlkey=r1gunkyz1d9u7nju1umqmroms&st=hmsmtcml&dl=1" alt="الخطوة الرابعة">
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="finish" id="finish">
+<div class="container">
+
+<small>YOUR STORY STARTS HERE</small>
+
+<h2>JOIN <span>WOLF CITY</span></h2>
+
+<p>
+بعد إكمال الخطوات واجتياز المقابلة،
+نتمنى لك تجربة ممتعة ونشوفك داخل المدينة.
+</p>
+
+<a class="btn btn-primary"
+href="https://discord.gg/uHDU4G5SG5"
+target="_blank">دخول ديسكورد WOLF CITY</a>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer-content">
+
+<div class="footer-brand">
+<img class="logo-img"
+src="https://www.dropbox.com/scl/fi/l1h49ht74plwkd55dctd0/file_00000000df74820aa2190ddc1a656735.png?rlkey=5fcyg3sdfybvo14yk4sqe9wqc&st=19kfyckx&dl=1"
+alt="WOLF CITY">
+<h3>WOLF <span>CITY</span></h3>
+</div>
+
+<p>© <span id="year"></span> WOLF CITY ROLEPLAY - جميع الحقوق محفوظة</p>
+
+</div>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById('navLinks').classList.toggle('active');
+}
+
+function closeMenu(){
+document.getElementById('navLinks').classList.remove('active');
+}
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
